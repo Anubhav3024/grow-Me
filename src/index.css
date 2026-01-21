@@ -1,0 +1,218 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #ffff;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden; /* Prevents the whole page from scrolling */
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #9ca3af;
+}
+
+
+
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+/* Modern Card Style */
+.card {
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  margin-bottom: 0; /* Removed bottom margin */
+  overflow: hidden; /* Clips the table corners */
+  border: 1px solid #e5e7eb;
+  height: calc(
+    100vh - 140px
+  ); /* Fit within viewport, accounting for header/footer */
+  display: flex;
+  flex-direction: column;
+}
+
+.p-datatable {
+  flex: 1;
+  overflow: auto;
+}
+
+/* Modern Typography for Main Header */
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+/* Table Enhancements */
+.p-datatable .p-datatable-thead > tr > th {
+  background-color: #f9fafb !important;
+  color: #374151 !important;
+  font-weight: 600;
+  padding: 0.5rem 1.5rem;
+  border-bottom: 2px solid #cececeff;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+.p-datatable .p-datatable-tbody > tr {
+  transition: background-color 0.2s;
+}
+
+.p-datatable .p-datatable-tbody > tr:hover {
+  background-color: #f3f4f6 !important;
+}
+
+.p-datatable .p-datatable-tbody > tr > td {
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #f3f4f6;
+  color: #4b5563;
+}
+
+/* Checkbox Polish */
+.p-checkbox .p-checkbox-box {
+  border-radius: 6px;
+  border-color: #d1d5db;
+}
+.p-checkbox .p-checkbox-box.p-highlight {
+  background-color: #3b82f6;
+  border-color: #3b82f6;
+}
+
+/* Paginator Polish */
+.p-paginator {
+  
+  background-color: transparent !important;
+  border: none !important;
+  padding: 1rem 0;
+
+}
+
+.p-paginator .p-paginator-current {
+  margin-right: auto;
+  color: #6b7280; /* Gray text for 'Showing...' */
+  font-weight: 500;
+  opacity: 1;
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page {
+
+  background-color: rgba(243, 244, 246, 0.9);
+  color: #1f2937;
+  border: 1px solid transparent;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 0.25rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+  font-weight: 600;
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page:hover {
+  background-color: #e5e7eb;
+  transform: translateY(-1px);
+}
+
+.p-paginator .p-paginator-pages .p-paginator-page.p-highlight {
+  background-color: #ffffff;
+  color: #3b82f6;
+  border-color: #3b82f6;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Navigation Buttons (Prev/Next) */
+.p-paginator .p-paginator-first,
+.p-paginator .p-paginator-prev,
+.p-paginator .p-paginator-next,
+.p-paginator .p-paginator-last {
+  background-color: white;
+  color: #374151;
+  border: 1px solid #e5e7eb;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin: 0 0.25rem;
+  border-radius: 8px;
+  transition: all 0.2s;
+}
+
+.p-paginator .p-paginator-first:hover,
+.p-paginator .p-paginator-prev:hover,
+.p-paginator .p-paginator-next:hover,
+.p-paginator .p-paginator-last:hover {
+  background-color: #f3f4f6;
+  border-color: #d1d5db;
+}
+
+/* General Button Polish */
+.p-button.p-component {
+  border-radius: 8px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.p-button.p-component:active {
+  transform: translateY(1px);
+}
