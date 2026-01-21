@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Grow Me - Artworks Selection App
 
 This project implements a paginated data table for the Art Institute of Chicago API with a specific focus on **Safe Custom Selection Logic**.
@@ -58,3 +59,7 @@ The rejected pattern loops through API pages (`while collected < count`) to find
 3.  Mixes the concern of "Pagination" with "Selection".
 
 **Our approach results in a deterministic, memory-safe application that respects the API limits.**
+=======
+# grow-Me
+ React application with a data table that displays artwork data from the Art Institute of Chicago API with server-side pagination and persistent row selection.Required Resources
+>>>>>>> 6d9ae64911de017a6bc73957d6abf5ae0e8dc8eb
