@@ -138,6 +138,17 @@ export default function ArtworksTable() {
 
   const headerElement = document.querySelector("header");
 
+  // Check for any potential invalid values and fallback to "NA"
+  const valueBodyTemplate = (rowData: Artwork, options: { field: string }) => {
+    const field = options.field as keyof Artwork;
+    const value = rowData[field];
+
+    if (value === null || value === undefined || value === "") {
+      return "NA";
+    }
+    return value;
+  };
+
   return (
     <>
       {headerElement &&
@@ -240,12 +251,36 @@ export default function ArtworksTable() {
             selectionMode="multiple"
             headerStyle={{ width: "3rem" }}
           ></Column>
-          <Column field="title" header="Title"></Column>
-          <Column field="place_of_origin" header="Place of Origin"></Column>
-          <Column field="artist_display" header="Artist"></Column>
-          <Column field="inscriptions" header="Inscriptions"></Column>
-          <Column field="date_start" header="Date Start"></Column>
-          <Column field="date_end" header="Date End"></Column>
+          <Column
+            field="title"
+            header="Title"
+            body={valueBodyTemplate}
+          ></Column>
+          <Column
+            field="place_of_origin"
+            header="Place of Origin"
+            body={valueBodyTemplate}
+          ></Column>
+          <Column
+            field="artist_display"
+            header="Artist"
+            body={valueBodyTemplate}
+          ></Column>
+          <Column
+            field="inscriptions"
+            header="Inscriptions"
+            body={valueBodyTemplate}
+          ></Column>
+          <Column
+            field="date_start"
+            header="Date Start"
+            body={valueBodyTemplate}
+          ></Column>
+          <Column
+            field="date_end"
+            header="Date End"
+            body={valueBodyTemplate}
+          ></Column>
         </DataTable>
 
         <Paginator
