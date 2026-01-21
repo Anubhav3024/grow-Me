@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { DataTable } from "primereact/datatable";
-import type { DataTableStateEvent } from "primereact/datatable";
+
 import { Column } from "primereact/column";
 import { OverlayPanel } from "primereact/overlaypanel";
 import { InputNumber } from "primereact/inputnumber";
@@ -79,10 +79,10 @@ export default function ArtworksTable() {
     }
   };
 
-  const onPage = (event: PaginatorPageChangeEvent | DataTableStateEvent) => {
-    const first = (event as any).first ?? 0;
-    const rows = (event as any).rows ?? 12;
-    const page = ((event as any).page ?? 0) + 1;
+  const onPage = (event: PaginatorPageChangeEvent) => {
+    const first = event.first;
+    const rows = event.rows;
+    const page = event.page + 1;
     setLazyParams({ first, rows, page });
   };
 
@@ -134,7 +134,7 @@ export default function ArtworksTable() {
     if (addedCount > 0) {
       setSelectedIds(newSelectedIds);
     }
-  }, [products, selectTarget, selectedIds.size]);
+  }, [products, selectTarget, selectedIds]);
 
   const headerElement = document.querySelector("header");
 
